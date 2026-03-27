@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultima Roadmap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gantt-grid {
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: var(--background-light);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+        }
+
+        .gantt-sidebar {
+            border-right: 1px solid var(--glass-border);
+            background: var(--background-lighter);
+        }
+
+        .gantt-header {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .gantt-row {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .gantt-timeline {
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .weeks-header {
+            height: 50px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 weeks */
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .week-column {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .timeline-body {
+            position: relative;
+            background-image: linear-gradient(to right, var(--glass-border) 1px, transparent 1px);
+            background-size: 25% 100%;
+            /* Matches grid columns */
+        }
+
+        .task-bar {
+            height: 30px;
+            border-radius: 4px;
+            position: absolute;
+            top: 15px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 0.8rem;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <a href="index.html" class="brand"><i class="fas fa-layer-group"></i> UltimaWS</a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a>
+            </li>
+            <li class="nav-item"><a href="projects.html" class="nav-link"><i class="fas fa-tasks"></i> Projects</a></li>
+            <li class="nav-item"><a href="roadmap.html" class="nav-link active"><i class="fas fa-map-signs"></i>
+                    Roadmap</a></li>
+            <li class="nav-item"><a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i>
+                    Analytics</a></li>
+            <li class="nav-item"><a href="team.html" class="nav-link"><i class="fas fa-users"></i> Team</a></li>
+            <div class="nav-divider"></div>
+            <p style="padding: 0 1rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">Apps
+            </p>
+            <li class="nav-item"><a href="notes.html" class="nav-link"><i class="fas fa-sticky-note"></i> Notes</a></li>
+            <li class="nav-item"><a href="password.html" class="nav-link"><i class="fas fa-key"></i> Passwords</a></li>
+            <li class="nav-item"><a href="todo.html" class="nav-link"><i class="fas fa-check-circle"></i> To-Do</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <h4>Alex Doe</h4><span>Pro Member</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search roadmap...">
+            </div>
+            <div class="header-actions">
+                <button class="filter-btn">Week <i class="fas fa-chevron-down"></i></button>
+                <button class="btn-primary"><i class="fas fa-plus"></i> Add Item</button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <h2>Development Roadmap</h2>
+                    <div class="breadcrumb">Q4 Product Launch / Timeline</div>
+                </div>
+            </div>
+
+            <!-- Gantt Chart Widget -->
+            <div class="gantt-grid">
+                <!-- Sidebar -->
+                <div class="gantt-sidebar">
+                    <div class="gantt-header">Task Name</div>
+                    <div class="gantt-row"><i class="fas fa-grip-vertical"
+                            style="color:var(--text-muted); margin-right:8px;"></i> Market Research</div>
+                    <div class="gantt-row"><i class="fas fa-grip-vertical"
+                            style="color:var(--text-muted); margin-right:8px;"></i> User Personas</div>
+                    <div class="gantt-row"><i class="fas fa-grip-vertical"
+                            style="color:var(--text-muted); margin-right:8px;"></i> Wireframes</div>
+                    <div class="gantt-row"><i class="fas fa-grip-vertical"
+                            style="color:var(--text-muted); margin-right:8px;"></i> UI Prototyping</div>
+                    <div class="gantt-row"><i class="fas fa-grip-vertical"
+                            style="color:var(--text-muted); margin-right:8px;"></i> Frontend Dev</div>
+                    <div class="gantt-row"><i class="fas fa-grip-vertical"
+                            style="color:var(--text-muted); margin-right:8px;"></i> API Integration</div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="gantt-timeline">
+                    <div class="weeks-header">
+                        <div class="week-column">NOV 01</div>
+                        <div class="week-column">NOV 08</div>
+                        <div class="week-column">NOV 15</div>
+                        <div class="week-column">NOV 22</div>
+                    </div>
+
+                    <div class="timeline-body" style="height: 360px;"> <!-- 6 rows * 60px -->
+
+                        <!-- Row 1 -->
+                        <div class="task-bar"
+                            style="left: 5%; width: 20%; top: 15px; background: var(--primary-color);">
+                            Research Phase
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="task-bar"
+                            style="left: 15%; width: 15%; top: 75px; background: var(--success-color);">
+                            Interviews
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="task-bar"
+                            style="left: 20%; width: 30%; top: 135px; background: var(--secondary-color);">
+                            Structure
+                        </div>
+
+                        <!-- Row 4 -->
+                        <div class="task-bar"
+                            style="left: 40%; width: 25%; top: 195px; background: var(--warning-color); color: black;">
+                            Figma Hi-Fi
+                        </div>
+
+                        <!-- Row 5 -->
+                        <div class="task-bar"
+                            style="left: 60%; width: 35%; top: 255px; background: var(--primary-color);">
+                            React Components
+                        </div>
+
+                        <!-- Row 6 -->
+                        <div class="task-bar"
+                            style="left: 70%; width: 20%; top: 315px; background: var(--accent-color);">
+                            Backend Logic
+                        </div>
+
+                        <!-- Today Line -->
+                        <div
+                            style="position: absolute; left: 45%; top: 0; bottom: 0; width: 2px; background: var(--primary-color); z-index: 10;">
+                            <div
+                                style="position:absolute; top:-10px; left:-18px; background:var(--primary-color); color:white; padding:2px 6px; border-radius:4px; font-size:0.6rem;">
+                                TODAY</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Details Panel (Visual only) -->
+            <div
+                style="margin-top: 2rem; background: var(--background-light); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+                <h4>Active Task Details</h4>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+                    <div>
+                        <label
+                            style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Title</label>
+                        <input type="text" value="UI/UX Prototyping"
+                            style="width:100%; padding: 10px; background: var(--background-dark); border:1px solid var(--glass-border); color:white; border-radius:6px;">
+                    </div>
+                    <div>
+                        <label
+                            style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Assignee</label>
+                        <div
+                            style="display:flex; align-items:center; gap:10px; padding: 10px; background: var(--background-dark); border:1px solid var(--glass-border); border-radius:6px;">
+                            <div class="avatar" style="width:24px; height:24px; font-size:10px;">AR</div> Alex Rivera
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+</html>

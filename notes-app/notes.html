@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Notes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="brand"><i class="fas fa-layer-group"></i> UltimaWS</a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a>
+            </li>
+            <li class="nav-item"><a href="projects.html" class="nav-link"><i class="fas fa-tasks"></i> Projects</a></li>
+            <li class="nav-item"><a href="roadmap.html" class="nav-link"><i class="fas fa-map-signs"></i> Roadmap</a>
+            </li>
+            <li class="nav-item"><a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i>
+                    Analytics</a></li>
+            <li class="nav-item"><a href="team.html" class="nav-link"><i class="fas fa-users"></i> Team</a></li>
+            <div class="nav-divider"></div>
+            <p style="padding: 0 1rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">Apps
+            </p>
+            <li class="nav-item"><a href="notes.html" class="nav-link active"><i class="fas fa-sticky-note"></i>
+                    Notes</a></li>
+            <li class="nav-item"><a href="password.html" class="nav-link"><i class="fas fa-key"></i> Passwords</a></li>
+            <li class="nav-item"><a href="todo.html" class="nav-link"><i class="fas fa-check-circle"></i> To-Do</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <h4>Alex Doe</h4><span>Pro Member</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search notes..."></div>
+            <div class="header-actions">
+                <button class="btn-primary" id="add"><i class="fas fa-plus"></i> New Note</button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="notes-container" id="notes-container" style="justify-content: flex-start;">
+                <!-- Notes injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/1.2.2/marked.min.js"></script>
+    <script src="notes.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultima Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <a href="index.html" class="brand"><i class="fas fa-layer-group"></i> UltimaWS</a>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a>
+            </li>
+            <li class="nav-item"><a href="projects.html" class="nav-link"><i class="fas fa-tasks"></i> Projects</a></li>
+            <li class="nav-item"><a href="roadmap.html" class="nav-link"><i class="fas fa-map-signs"></i> Roadmap</a>
+            </li>
+            <li class="nav-item"><a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i>
+                    Analytics</a></li>
+            <li class="nav-item"><a href="team.html" class="nav-link active"><i class="fas fa-users"></i> Team</a></li>
+            <div class="nav-divider"></div>
+            <p style="padding: 0 1rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">Apps
+            </p>
+            <li class="nav-item"><a href="notes.html" class="nav-link"><i class="fas fa-sticky-note"></i> Notes</a></li>
+            <li class="nav-item"><a href="password.html" class="nav-link"><i class="fas fa-key"></i> Passwords</a></li>
+            <li class="nav-item"><a href="todo.html" class="nav-link"><i class="fas fa-check-circle"></i> To-Do</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <h4>Alex Doe</h4><span>Pro Member</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text"
+                    placeholder="Search team members..."></div>
+            <div class="header-actions">
+                <button class="btn-primary"><i class="fas fa-user-plus"></i> Invite Member</button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <h2>Team Members</h2>
+                    <div class="breadcrumb">Settings / Team</div>
+                </div>
+            </div>
+
+            <!-- Layout Grid: Members List & Access Control Sidebar -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+
+                <!-- Members List -->
+                <div class="table-container">
+                    <div class="filter-bar" style="justify-content: space-between;">
+                        <span style="font-weight:600;">All Members (12)</span>
+                        <button class="filter-btn">Status: Active <i class="fas fa-chevron-down"></i></button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Role</th>
+                                <th>Last Active</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:12px;">
+                                        <div class="avatar" style="background:#d946ef;"><img
+                                                src="https://i.pravatar.cc/150?u=sarah"
+                                                style="width:100%; border-radius:50%;" alt=""></div>
+                                        <div>
+                                            <div style="font-weight:600;">Sarah Johnson</div>
+                                            <div style="font-size:0.75rem; color:var(--text-muted);">sarah.j@acme.com
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-purple">ADMIN</span></td>
+                                <td style="color:var(--text-muted); font-size:0.9rem;">2 mins ago</td>
+                                <td><i class="fas fa-ellipsis-v" style="color:var(--text-muted); cursor:pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:12px;">
+                                        <div class="avatar" style="background:#f97316;"><img
+                                                src="https://i.pravatar.cc/150?u=marcus"
+                                                style="width:100%; border-radius:50%;" alt=""></div>
+                                        <div>
+                                            <div style="font-weight:600;">Marcus Lee</div>
+                                            <div style="font-size:0.75rem; color:var(--text-muted);">m.lee@acme.com
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-blue">EDITOR</span></td>
+                                <td style="color:var(--text-muted); font-size:0.9rem;">4 hours ago</td>
+                                <td><i class="fas fa-ellipsis-v" style="color:var(--text-muted); cursor:pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:12px;">
+                                        <div class="avatar" style="background:#10b981;"><img
+                                                src="https://i.pravatar.cc/150?u=elena"
+                                                style="width:100%; border-radius:50%;" alt=""></div>
+                                        <div>
+                                            <div style="font-weight:600;">Elena Rodriguez</div>
+                                            <div style="font-size:0.75rem; color:var(--text-muted);">elena.r@acme.com
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-green">VIEWER</span></td>
+                                <td style="color:var(--text-muted); font-size:0.9rem;">Yesterday</td>
+                                <td><i class="fas fa-ellipsis-v" style="color:var(--text-muted); cursor:pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:12px;">
+                                        <div class="avatar" style="background:#3b82f6;"><img
+                                                src="https://i.pravatar.cc/150?u=james"
+                                                style="width:100%; border-radius:50%;" alt=""></div>
+                                        <div>
+                                            <div style="font-weight:600;">James Wilson</div>
+                                            <div style="font-size:0.75rem; color:var(--text-muted);">j.wilson@acme.com
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-blue">EDITOR</span></td>
+                                <td style="color:var(--text-muted); font-size:0.9rem;">3 days ago</td>
+                                <td><i class="fas fa-ellipsis-v" style="color:var(--text-muted); cursor:pointer;"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Settings Sidebar -->
+                <div style="display:flex; flex-direction:column; gap:1.5rem;">
+
+                    <div class="stat-card">
+                        <h4 style="margin-bottom:1rem; display:flex; align-items:center; gap:8px;"><i
+                                class="fas fa-shield-alt" style="color:var(--primary-color);"></i> Access Control</h4>
+
+                        <div style="margin-bottom:1.2rem;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                                <span style="font-size:0.9rem; font-weight:600;">Public Link Sharing</span>
+                                <i class="fas fa-toggle-on" style="color:var(--primary-color); font-size:1.2rem;"></i>
+                            </div>
+                            <p style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">Allow members to
+                                create public links for project documents.</p>
+                        </div>
+                        <div style="margin-bottom:1.2rem;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                                <span style="font-size:0.9rem; font-weight:600;">Restrict Sign-ups</span>
+                                <i class="fas fa-toggle-off" style="color:var(--text-muted); font-size:1.2rem;"></i>
+                            </div>
+                            <p style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">Only allow emails
+                                from @acme.com.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="background:#1e3a8a; border:none;">
+                        <h4 style="display:flex; align-items:center; gap:8px; margin-bottom:10px;"><i
+                                class="fas fa-database"></i> Storage Usage</h4>
+                        <div
+                            style="width:100%; height:6px; background:rgba(255,255,255,0.2); border-radius:3px; margin-bottom:10px;">
+                            <div style="width:75%; height:100%; background:var(--primary-color); border-radius:3px;">
+                            </div>
+                        </div>
+                        <p style="font-size:0.8rem; line-height:1.4;">You've used 75% of your 10GB workspace storage. <a
+                                href="#" style="color:white; text-decoration:underline;">Upgrade</a></p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
